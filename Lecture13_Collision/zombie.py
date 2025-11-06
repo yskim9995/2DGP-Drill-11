@@ -70,7 +70,11 @@ class Zombie:
                     self.y -= 50
                 else:
                     game_world.remove_object(self)
-
+        if group == 'boy:zombie' :
+            print('좀비와 플레이어 충돌')
+            from play_mode import finish
+            finish()
+            pass
         pass
 
 

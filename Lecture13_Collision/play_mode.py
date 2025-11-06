@@ -25,11 +25,7 @@ def init():
     global boy
 
 
-    zombies = [Zombie() for i in range(4)]
-    game_world.add_objects(zombies, 1)
 
-    for zombie in zombies:
-        game_world.addcollide_pairs('zombie:ball' , zombie,None)
 
 
     grass = Grass()
@@ -39,12 +35,23 @@ def init():
     boy = Boy()
     game_world.add_object(boy, 1)
 
+    zombies = [Zombie() for i in range(4)]
+    game_world.add_objects(zombies, 1)
+
+
+    game_world.addcollide_pairs('boy:zombie', boy , None)
+
+    for zombie in zombies:
+        game_world.addcollide_pairs('zombie:ball', zombie, None)
+        game_world.addcollide_pairs('boy:zombie', None, zombie)
+
     global balls
     balls = [Ball(random.randint(300,1600) , 60 , 0 ) for i in range(20)]
     game_world.add_objects(balls, 1)
 
 
 #    충돌검사가 필요한 페어를 등록
+
     game_world.addcollide_pairs('boy:ball', boy , None)
     for ball in balls:
         game_world.addcollide_pairs('boy:ball',None, ball)
