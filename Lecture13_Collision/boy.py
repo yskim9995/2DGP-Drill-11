@@ -176,7 +176,7 @@ class Boy:
     def fire_ball(self):
         if self.ball_count > 0:
             self.ball_count -= 1
-            ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15)
+            ball = Ball(self.x+self.face_dir*40, self.y+100, self.face_dir * 15 )
             game_world.add_object(ball, 1)
             game_world.addcollide_pairs('grass:ball', None , ball) # 생성때 잔디와 공의 충돌검사
             game_world.addcollide_pairs('boy:ball', None,ball)  # 생성때 소년과 공의 충돌검사 페어 추가

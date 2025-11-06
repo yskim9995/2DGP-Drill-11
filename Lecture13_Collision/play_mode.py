@@ -40,7 +40,7 @@ def init():
     game_world.add_object(boy, 1)
 
     global balls
-    balls = [Ball(random.randint(300,1600) , 60 , 0) for i in range(20)]
+    balls = [Ball(random.randint(300,1600) , 60 , 0 ) for i in range(20)]
     game_world.add_objects(balls, 1)
 
 
