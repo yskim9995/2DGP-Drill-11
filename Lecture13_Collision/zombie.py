@@ -74,6 +74,7 @@ class Zombie:
             print('좀비와 플레이어 충돌')
             from play_mode import finish
             finish()
+            # 끝!
             pass
         pass
 
