@@ -38,4 +38,9 @@ class Ball:
             game_world.remove_object(self)
         elif group == 'grass:ball':
             self.stopped = True
+        elif group == 'zombie:ball' and self.stopped == False:
+            print('좀비에 맞아서 볼 삭제')
+            game_world.remove_object(self)
+
+
         pass

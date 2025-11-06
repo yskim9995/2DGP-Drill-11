@@ -63,7 +63,7 @@ class Zombie:
     def handle_collision(self, group, other):
         if group == 'zombie:ball': # 충돌처리가 왔는데 이게 boy:ball 이 원인이야
             if self.life >= 1:
-                self.life -= 1
+                self.life -= 0
             else:
                 game_world.remove_object(self)
 
