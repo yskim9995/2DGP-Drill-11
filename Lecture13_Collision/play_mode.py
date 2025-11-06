@@ -28,6 +28,9 @@ def init():
     zombies = [Zombie() for i in range(4)]
     game_world.add_objects(zombies, 1)
 
+    for zombie in zombies:
+        game_world.addcollide_pairs('zombie:ball' , zombie,None)
+
 
     grass = Grass()
     game_world.add_object(grass, 0)
@@ -49,13 +52,6 @@ def init():
 def update():
     game_world.update()
     game_world.handle_collision()
-    # for ball in balls.copy():
-    #     if game_world.collide(boy,ball):
-    #         print('COLLISION!')
-    #         boy.ball_count += 1
-    #         game_world.remove_object(ball)
-    #         balls.remove(ball)
-
 def draw():
     clear_canvas()
     game_world.render()

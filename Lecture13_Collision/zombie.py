@@ -33,6 +33,7 @@ class Zombie:
         self.load_images()
         self.frame = random.randint(0, 9)
         self.dir = random.choice([-1,1])
+        self.life = 1
 
 
     def get_bb(self):
@@ -60,8 +61,11 @@ class Zombie:
         pass
 
     def handle_collision(self, group, other):
-        if group == 'boy:ball': # 충돌처리가 왔는데 이게 boy:ball 이 원인이야
-            self.ball_count += 1
+        if group == 'zombie:ball': # 충돌처리가 왔는데 이게 boy:ball 이 원인이야
+            if self.life >= 1:
+                self.life -= 1
+            else:
+                game_world.remove_object(self)
 
         pass
 
