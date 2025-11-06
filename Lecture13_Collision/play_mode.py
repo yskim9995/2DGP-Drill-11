@@ -25,8 +25,8 @@ def init():
     global boy
 
 
-    # zombies = [Zombie() for i in range(4)]
-    # game_world.add_object(zombies, 1)
+    zombies = [Zombie() for i in range(4)]
+    game_world.add_objects(zombies, 1)
 
 
     grass = Grass()
